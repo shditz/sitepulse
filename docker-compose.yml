@@ -1,0 +1,14 @@
+services:
+  sitepulse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sitepulse
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_PATH=/app/data/sitepulse.db
+    volumes:
+      - ./data:/app/data
